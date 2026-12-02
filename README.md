@@ -1,7 +1,5 @@
 # Advent Of Code 2026
-Code snippets for [Advent of Code](https://adventofcode.com/2026) using a small variety of coding languages
-
-This repository contains my code for each day's puzzle.
+Code snippets for [Advent of Code](https://adventofcode.com/2026)  for each day's puzzle using a small variety of coding languages.
 
 ## Structure
 
