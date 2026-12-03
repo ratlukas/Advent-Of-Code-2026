@@ -17,7 +17,8 @@ Code snippets for [Advent of Code](https://adventofcode.com/2026)  for each day'
 |:---:|:---:|:---:|:---:|
 | 01 | ✓ | ✓ | C# |
 | 02 | ✓ | ✓ | Python |
-| 03 | ⬜ | ⬜ | TBD |
+| 03 | ✓ | ✓ | JavaScript |
+| 04 | ⬜ | ⬜ | TBD |
 
 ---
 
