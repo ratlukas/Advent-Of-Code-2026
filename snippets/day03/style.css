@@ -1,0 +1,16 @@
+div {
+    display: flex;
+    flex-direction: column;
+    width: 20%;
+    margin: auto;
+}
+
+h1 {
+    max-width: fit-content;
+    margin: auto;
+    margin-bottom: 2%;
+}
+
+.bottom-margin {
+    margin-bottom: 5%;
+}
