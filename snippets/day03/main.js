@@ -1,6 +1,7 @@
 const button = document.getElementById("button");
 const forest = document.getElementById("forest");
 const output = document.getElementById("output");
+const checkbox = document.getElementById("checkbox");
 let treeSets;
 let line;
 let treeCoords = [];
@@ -19,7 +20,12 @@ function scanForest(){
         lineScanner(treeSets[i]);
         i++;
     }
-    patternFinder();
+    if (checkbox.checked) {
+        advancedFinder();
+    }
+    else {
+        patternFinder();
+    }
     output.innerHTML = squareCount;
 }
 
@@ -50,6 +56,24 @@ function patternFinder(){
         }
         i++;
     }
+}
+
+function advancedFinder(){ //Tämä funktio toteutettu tekoälyn avustuksella
+    const trees = new Set(treeCoords.map(t => `${t.x},${t.y}`));
+    let count = 0;
+    for (const a of treeCoords) {
+        for (const b of treeCoords) {
+            if (a === b) continue;
+            const dx = b.x - a.x;
+            const dy = b.y - a.y;
+            const cx = b.x - dy, cy = b.y + dx;
+            const dX = a.x - dy, dY = a.y + dx;
+            if (trees.has(`${cx},${cy}`) && trees.has(`${dX},${dY}`)) {
+                count++;
+            }
+        }
+    }
+    squareCount = count / 4; //jaetaan 4, koska ohjelma löytää joka per joka kulma saman neliön
 }
 
 button.addEventListener("click", scanForest)

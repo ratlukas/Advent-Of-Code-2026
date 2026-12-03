@@ -3,13 +3,6 @@ body {
     background-color: rgb(17, 29, 19);
 }
 
-div {
-    display: flex;
-    flex-direction: column;
-    width: 20%;
-    margin: auto;
-}
-
 h1 {
     max-width: fit-content;
     margin: auto;
@@ -18,4 +11,11 @@ h1 {
 
 .bottom-margin {
     margin-bottom: 5%;
+}
+
+#main-div {
+    display: flex;
+    flex-direction: column;
+    width: 20%;
+    margin: auto;
 }
