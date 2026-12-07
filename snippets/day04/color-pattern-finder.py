@@ -1,40 +1,54 @@
-def printLines(l):
-    print(l, end="")
+def compareLetter(l1, l2): 
+    if l1 == l2: return l1
+    
+    if l1 == "?": return l2
+    if l2 == "?": return l1
 
-# def isEqualWithQuestionmark(qm, other):
-#     # try to compare letter for letter where ? can be any value
-#     # BUT if questionmark becomes a value than lock that value
+    return None;
 
-#     for 
-#     print("kakka")
+def isEqualOrStartsWith(pattern, linepart):
+    newPattern = ""
+
+    for l1, l2  in zip(pattern, linepart):
+
+        newLetter = compareLetter(l1, l2);
+        if newLetter is None: 
+            return None
+        else: 
+            newPattern += newLetter
+
+    return newPattern
 
 def isPattern(line, pattern):
     patlen = len(pattern)
+
     for i in range(0, len(line), patlen):
         linepart = line[i:i+patlen]
-        if len(linepart) < patlen:
-            if not pattern.startswith(linepart):
-                return False
+
+        newPattern = isEqualOrStartsWith(pattern, linepart)
+        if newPattern is None:
+            return False
         else:
-            if pattern != linepart:
-                return False
+            pattern = newPattern 
+
     return True
 
-def getLettersInPattern(line):
+def getPatternLengthInString(line):
     currentPattern = ""
     for letter in line:
         currentPattern += letter
         if isPattern(line, currentPattern):
             return len(currentPattern)
 
-
-# with open ("snippets/day04/input.txt") as pattern:
-#     count = 0
-#     while True:
-#         line = pattern.readline()
-#         if line == "": break
-#         printLines(line)
-#         count += getLettersInPattern(line)
+    return 0;
 
 
-print("The cost is: " + str(getLettersInPattern("ovyvoovy"))) #result should be 5
+with open ("snippets/day04/input.txt") as pattern:
+    count = 0
+    while True:
+        line = pattern.readline()
+        if line == "": break
+        count += getPatternLengthInString(line)
+    print(count)
+
+# print("The cost is: " + str(getPatternLengthInString("??b??gr"))) #result should be 5
