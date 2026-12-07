@@ -1,4 +1,4 @@
-def compareLetter(l1, l2): 
+def compareLetter(l1: str, l2: str) -> str | None: 
     if l1 == l2: return l1
     
     if l1 == "?": return l2
@@ -6,7 +6,7 @@ def compareLetter(l1, l2):
 
     return None;
 
-def isEqualOrStartsWith(pattern, linepart):
+def isEqualOrStartsWith(pattern: str, linepart: str) -> str | None:
     newPattern = ""
 
     for l1, l2  in zip(pattern, linepart):
@@ -19,7 +19,7 @@ def isEqualOrStartsWith(pattern, linepart):
 
     return newPattern
 
-def isPattern(line, pattern):
+def isPattern(line: str, pattern: str) -> bool:
     patlen = len(pattern)
 
     for i in range(0, len(line), patlen):
@@ -33,7 +33,7 @@ def isPattern(line, pattern):
 
     return True
 
-def getPatternLengthInString(line):
+def getPatternLengthInString(line: str) -> int:
     currentPattern = ""
     for letter in line:
         currentPattern += letter
@@ -46,9 +46,9 @@ def getPatternLengthInString(line):
 with open ("snippets/day04/input.txt") as pattern:
     count = 0
     while True:
-        line = pattern.readline()
+        line = pattern.readline()[0:-2];
         if line == "": break
         count += getPatternLengthInString(line)
     print(count)
 
-# print("The cost is: " + str(getPatternLengthInString("??b??gr"))) #result should be 5
+
