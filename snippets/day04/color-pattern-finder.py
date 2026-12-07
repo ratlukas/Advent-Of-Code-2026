@@ -42,7 +42,6 @@ def getPatternLengthInString(line: str) -> int:
 
     return 0;
 
-
 with open ("snippets/day04/input.txt") as pattern:
     count = 0
     while True:
@@ -50,5 +49,3 @@ with open ("snippets/day04/input.txt") as pattern:
         if line == "": break
         count += getPatternLengthInString(line)
     print(count)
-
-
