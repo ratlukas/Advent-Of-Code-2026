@@ -42,10 +42,23 @@ def getPatternLengthInString(line: str) -> int:
 
     return 0;
 
+part = input("Part one or two answer? (1/2)\n>")
+
 with open ("snippets/day04/input.txt") as pattern:
     count = 0
-    while True:
-        line = pattern.readline().strip("\n");
-        if line == "": break
-        count += getPatternLengthInString(line)
-    print(count)
+    if part == "1":
+        while True:
+            line = pattern.readline().strip("\n");
+            if line == "": break
+            count += getPatternLengthInString(line)
+        print(f"$Your part 1 answer is: {count}")
+    if part == "2":
+        megaLine = ""
+        while True:
+            line = pattern.readline().strip("\n");
+            if line == "": break
+            megaLine += line;
+        count += getPatternLengthInString(megaLine)
+        print(f"Your part 2 answer is: {count}")
+    else:
+        print("Invalid input")
