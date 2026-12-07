@@ -46,7 +46,7 @@ def getPatternLengthInString(line: str) -> int:
 with open ("snippets/day04/input.txt") as pattern:
     count = 0
     while True:
-        line = pattern.readline()[0:-2];
+        line = pattern.readline().strip("\n");
         if line == "": break
         count += getPatternLengthInString(line)
     print(count)
