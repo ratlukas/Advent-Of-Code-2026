@@ -19,7 +19,7 @@ Code snippets for [Advent of Code](https://adventofcode.com/2026)  for each day'
 | 02 | ✓ | ✓ | Python |
 | 03 | ✓ | ✓ | JavaScript |
 | 04 | ✓ | ✓ | Python |
-| 05 | ⬜ | ⬜ | TBD |
+| 05 | ✓ | ✓ | Python |
 | 06 | ⬜ | ⬜ | TBD |
 | 07 | ⬜ | ⬜ | TBD |
 
