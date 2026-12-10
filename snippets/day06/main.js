@@ -11,11 +11,9 @@ function getNeighbors(input) {
             if (!neighbors[id].includes(element)) { //if element isnt already listed as a connection of if
                 neighbors[id].push(element);
             }
-            
             if (neighbors[element] == undefined) { // makes empty list if element isnt defined yet
                 neighbors[element] = [];
             }
-
             if (!neighbors[element].includes(id)) { //if id isnt already listed as a connection of element
                 neighbors[element].push(id);
             }
@@ -43,7 +41,6 @@ function getDistance(neighbors, start) {
 function findCenter(neighbors) {
     const corners = Object.keys(neighbors).filter(id => neighbors[id].length === 2); // Gets all the corners, by filtering which ids have a neighbor list of two
     const distance = corners.map(c => getDistance(neighbors, c)); // gets the distance from every corner to every id
-
     let center;
     let min = Infinity;
     for (const id in neighbors) {
